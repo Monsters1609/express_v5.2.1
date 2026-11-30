@@ -13,7 +13,7 @@
         "beautifull": "lint-staged",
         "start": "env-cmd -f .env.production nodemon",
         "start:dev": "env-cmd -f .env.dev nodemon",
-        "test": "echo \"Error: no test specified\" && exit 1",
+        "test": "jest --passWithNoTests",
         "deploy": "scp -r ./dist ./package.json ./yarn.lock monster@192.168.0.150:/home/monster/app/Monster_CDE",
         "deploy:full": "bash deploy.sh",
         "build:tsoa": "tsoa spec-and-routes && tsc",
