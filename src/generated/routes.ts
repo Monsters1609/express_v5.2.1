@@ -2,7 +2,8 @@
 /* eslint-disable */
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import type { TsoaRoute } from '@tsoa/runtime';
-import { fetchMiddlewares, ExpressTemplateService } from '@tsoa/runtime';
+import { fetchMiddlewares } from '@tsoa/runtime';
+import { ExpressTemplateService } from '@tsoa/runtime/express';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { ProfileController } from './../modules/profile/profile.controller';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
@@ -120,6 +121,7 @@ export function RegisterRoutes(app: Router) {
                     args: argsProfileController_completeProfile,
                     request,
                     response,
+                    next,
                 });
 
                 const controller = new ProfileController();
@@ -156,6 +158,7 @@ export function RegisterRoutes(app: Router) {
                     args: argsProfileController_updateProfile,
                     request,
                     response,
+                    next,
                 });
 
                 const controller = new ProfileController();
@@ -191,6 +194,7 @@ export function RegisterRoutes(app: Router) {
                     args: argsAuthController_signUp,
                     request,
                     response,
+                    next,
                 });
 
                 const controller = new AuthController();
