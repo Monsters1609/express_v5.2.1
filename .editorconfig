@@ -1,0 +1,28 @@
+# Đánh dấu đây là file cấu hình gốc, không tìm lên thư mục cha nữa
+root = true
+
+# Cấu hình chung cho TẤT CẢ các file
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Riêng file TypeScript và JavaScript (thường dùng 2 spaces)
+[*.{ts,js,tsx,jsx}]
+indent_size = 2
+max_line_length = 120
+
+# File JSON (package.json, tsconfig.json...) cũng dùng 2 spaces
+[*.json]
+indent_size = 2
+
+# File Markdown thì không nên tự động xóa khoảng trắng cuối dòng
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefile bắt buộc phải dùng tab
+[Makefile]
+indent_style = tab

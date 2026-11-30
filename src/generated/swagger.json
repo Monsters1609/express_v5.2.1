@@ -1,0 +1,331 @@
+{
+    "openapi": "3.0.0",
+    "components": {
+        "examples": {},
+        "headers": {},
+        "parameters": {},
+        "requestBodies": {},
+        "responses": {},
+        "schemas": {
+            "Gender": {
+                "enum": ["man", "woman", "other"],
+                "type": "string"
+            },
+            "CompleteProfileDto": {
+                "properties": {
+                    "full_name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "$ref": "#/components/schemas/Gender"
+                    },
+                    "date_of_birth": {
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "avatar_url": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": ["full_name", "gender", "date_of_birth", "address"],
+                "type": "object",
+                "additionalProperties": false
+            },
+            "ProfileData": {
+                "properties": {
+                    "full_name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "type": "string"
+                    },
+                    "date_of_birth": {
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "avatar_url": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": ["full_name", "gender", "date_of_birth", "address", "email", "avatar_url"],
+                "type": "object",
+                "additionalProperties": false
+            },
+            "UpdateProfileResponse": {
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "reasonStatusCode": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/ProfileData"
+                    },
+                    "is_success": {
+                        "type": "boolean"
+                    },
+                    "includeData": {
+                        "type": "boolean"
+                    }
+                },
+                "required": ["message", "status", "reasonStatusCode", "data", "is_success", "includeData"],
+                "type": "object",
+                "additionalProperties": false
+            },
+            "UpdateProfileRequest": {
+                "properties": {
+                    "full_name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "$ref": "#/components/schemas/Gender"
+                    },
+                    "date_of_birth": {
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "avatar_url": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Cho phép null để xóa avatar; nếu có giá trị thì phải là string"
+                    }
+                },
+                "type": "object",
+                "additionalProperties": false
+            },
+            "SignUpDto": {
+                "properties": {
+                    "phone_number": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                },
+                "required": ["phone_number", "password"],
+                "type": "object",
+                "additionalProperties": false
+            }
+        },
+        "securitySchemes": {}
+    },
+    "info": {
+        "title": "express5.3.0_cde",
+        "version": "1.0.0",
+        "license": {
+            "name": "MIT"
+        },
+        "contact": {
+            "name": "Monster"
+        }
+    },
+    "paths": {
+        "/v1/profile/{accountId}": {
+            "post": {
+                "operationId": "CompleteProfile",
+                "responses": {
+                    "201": {
+                        "description": "Cập nhật hồ sơ thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {},
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": ["data", "message"],
+                                    "type": "object"
+                                },
+                                "examples": {
+                                    "Example 1": {
+                                        "value": {
+                                            "message": "Cập nhật hồ sơ thành công",
+                                            "status": 201,
+                                            "reasonStatusCode": "Created",
+                                            "data": {
+                                                "message": "Gửi hồ sơ thành công, vui lòng chờ Admin duyệt"
+                                            },
+                                            "is_success": true,
+                                            "includeData": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dữ liệu không hợp lệ"
+                    },
+                    "404": {
+                        "description": "Không tìm thấy tài khoản"
+                    }
+                },
+                "tags": ["Profile"],
+                "security": [],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "accountId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompleteProfileDto"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/profile/update/{accountId}": {
+            "put": {
+                "operationId": "UpdateProfile",
+                "responses": {
+                    "200": {
+                        "description": "Cập nhật hồ sơ thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UpdateProfileResponse"
+                                },
+                                "examples": {
+                                    "Example 1": {
+                                        "value": {
+                                            "message": "Cập nhật hồ sơ thành công",
+                                            "status": 200,
+                                            "reasonStatusCode": "OK",
+                                            "data": {
+                                                "full_name": "Nguyen Van A",
+                                                "gender": "man",
+                                                "date_of_birth": "1990-01-01",
+                                                "address": "123 Đường ABC, Quận 1, TP.HCM",
+                                                "email": "nguyenvana@example.com",
+                                                "avatar_url": null
+                                            },
+                                            "is_success": true,
+                                            "includeData": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dữ liệu không hợp lệ"
+                    },
+                    "404": {
+                        "description": "Không tìm thấy tài khoản"
+                    }
+                },
+                "tags": ["Profile"],
+                "security": [],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "accountId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateProfileRequest"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/auth/sign-up": {
+            "post": {
+                "operationId": "SignUp",
+                "responses": {
+                    "201": {
+                        "description": "Tạo tài khoản thành công",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "Example 1": {
+                                        "value": {
+                                            "message": "Tạo tài khoản thành công",
+                                            "status": 201,
+                                            "reasonStatusCode": "Created",
+                                            "data": {
+                                                "accountId": "123e4567-e89b-12d3-a456-426614174000",
+                                                "message": "Tạo tài khoản thành công. Vui lòng điền thông tin cá nhân."
+                                            },
+                                            "is_success": true,
+                                            "includeData": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Dữ liệu không hợp lệ"
+                    },
+                    "409": {
+                        "description": "Số điện thoại đã tồn tại"
+                    }
+                },
+                "tags": ["Auth"],
+                "security": [],
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignUpDto"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "servers": [
+        {
+            "url": "/"
+        }
+    ]
+}
