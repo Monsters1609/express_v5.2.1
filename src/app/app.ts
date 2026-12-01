@@ -27,6 +27,7 @@ export default async function App(app: Express): Promise<void> {
         helmet({
             ...(env.APP_ENV !== 'production' && { contentSecurityPolicy: false }),
             crossOriginEmbedderPolicy: false,
+            contentSecurityPolicy: false,
         }),
     );
 
@@ -91,7 +92,14 @@ export default async function App(app: Express): Promise<void> {
     });
 
     // ─── 7. Swagger docs ─────────────────────────────────────
-    app.use('/docs-swagger-api', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+    const options = {
+        swaggerOptions: {
+            url: '/swagger.json',
+        },
+        customCssUrl: '/swagger-ui.css',
+        customJs: ['/swagger-ui-bundle.js', '/swagger-ui-standalone-preset.js'],
+    };
+    app.use('/docs-swagger-api', swaggerUi.serve, swaggerUi.setup(swaggerDocument, options));
 
     // ─── 8. TSOA generated routes ────────────────────────────
     RegisterRoutes(app);

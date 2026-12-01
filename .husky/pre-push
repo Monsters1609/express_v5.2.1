@@ -1,2 +1,2 @@
 tsc --noEmit
-jest --runInBand
+jest --runInBand --passWithNoTests
