@@ -18,7 +18,7 @@
         "deploy:full": "bash deploy.sh",
         "build:tsoa": "tsoa spec-and-routes && tsc",
         "build": "tsc",
-        "seed:admin": "env-cmd -f .env.dev tsx src/seeders/create-admin.ts"
+        "seed:admin": "env-cmd -f .env.production tsx src/seeders/index.ts"
     },
     "dependencies": {
         "@casl/ability": "^7.1.3",

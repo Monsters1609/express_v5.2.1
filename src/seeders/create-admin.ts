@@ -4,7 +4,7 @@ import { hashPassword } from '../helpers/security';
 import { v7 as uuidv7 } from 'uuid';
 import { ApprovalStatus, AccountStatus, Gender } from './types';
 
-async function createAdmin() {
+export default async function createAdmin() {
     await auth_db_source.initialize();
     const accountRepo = auth_db_source.getRepository(Accounts);
     const profileRepo = auth_db_source.getRepository(Profiles);
@@ -45,5 +45,3 @@ async function createAdmin() {
 
     process.exit(0);
 }
-
-createAdmin().catch(console.error);
